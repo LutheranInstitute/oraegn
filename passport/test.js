@@ -1,0 +1,22 @@
+// 📟 passport tests · node tests/test.js
+const P=require("../passport.js");let pass=0,fail=0;const ok=(n,c,i="")=>{c?(pass++,console.log("  PASA ",n)):(fail++,console.log("  FALLA",n,i))};
+(async()=>{console.log("ORÆGN 📟 passport tests");
+ok("starts empty at genesis",P.read().stamps.length===0&&P.head()==="æ:///passport/genesis");
+await P.stamp("flight",{result:{lit:7,best:4},t:"2027-01-01T09:00:00Z"});
+await P.stamp("zacapa",{result:{taught:8,of:8},receipts:9,head:"æ:///zacapa/head#abc",t:"2027-01-01T09:05:00Z"});
+await P.stamp("raece",{result:{clean:43,met:46,pits:3},level:2,receipts:4,t:"2027-01-01T09:10:00Z"});
+await P.stamp("raece",{result:{clean:9,met:15,pits:3},level:0.5,t:"2027-01-01T09:15:00Z"});
+const v=await P.verify();ok("4 stamps, chain verified",v.ok&&v.n===4);
+const sm=P.summary();ok("summary: raece 2 plays, levels [2, 0.5]",sm.find(g=>g.id==="raece").plays===2&&JSON.stringify(sm.find(g=>g.id==="raece").levels)==="[2,0.5]");
+ok("each stamp points at the one before",P.read().stamps.every((s,i,a)=>!i||s.prev===a[i-1].hash));
+let thrown=false;try{await P.stamp("tetris",{})}catch(e){thrown=true}ok("unknown game refused",thrown);
+const d=P.read();d.stamps[1].result.taught=9;const t1=await P.verify(d);ok("tamper a result → chain breaks at stamp 2",!t1.ok&&t1.broken===2);
+const d2=P.read();d2.stamps.splice(1,1);const t2=await P.verify(d2);ok("delete a stamp → chain breaks",!t2.ok);
+const d3=P.read();d3.stamps[3].level=2;const t3=await P.verify(d3);ok("raise your own level → caught",!t3.ok&&t3.broken===4);
+const ex=P.exportJSON();P._store.setItem(P.KEY,"null");ok("cleared",P.read().stamps.length===0);
+const r=await P.importJSON(ex);ok("export → import round-trips and verifies",r.ok&&r.n===4&&P.head()===JSON.parse(ex).head);
+let bad=false;const o=JSON.parse(ex);o.stamps[0].result.lit=99;try{await P.importJSON(JSON.stringify(o))}catch(e){bad=/BROKEN_CHAIN/.test(e.message)}ok("import of a tampered file refused",bad);
+console.log(`\n${pass} pasan · ${fail} fallan`);
+console.log("Probado: la cadena detecta cambios, borrados y niveles inflados; exportar/importar conserva la cadena.");
+console.log("No probado: identidad. Es integridad SHA-256 en tu teléfono, no firma; quien controla el teléfono puede rehacer toda la cadena.");
+process.exit(fail?1:0)})();
