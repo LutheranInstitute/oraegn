@@ -180,5 +180,18 @@ def sala(res):
 """
     open(f"{o}/index.html", "w").write(h)
 
+def from_registry():
+    """/juegos.json decides which games get a ficha and in what order; a door without words above gets them from juegos.json + game.json"""
+    reg = os.path.join(REPO, "juegos.json")
+    if not os.path.exists(reg): return
+    for g in json.load(open(reg))["juegos"]:
+        if not g.get("ficha") or g["id"] in DOORS: continue
+        gj = json.load(open(f"{REPO}/{g['id']}/game.json")) if os.path.exists(f"{REPO}/{g['id']}/game.json") else {}
+        DOORS[g["id"]] = {"emoji": g.get("emoji", "🎮"), "name": g.get("name", g["id"]).upper(), "motif": "saucer", "seconds": "",
+            "lede": g.get("es", ""), "route": " → ".join(gj.get("route", [])) or g.get("es", ""),
+            "rules": [E(gj.get("adaptive", {}).get("rule", "Reglas en game.js."))], "pilots": ["<b>wætz</b> te guía.", "<b>Asimov</b> vuela la demo de la guía."], "data": ["Ver README."]}
+    order = [g["id"] for g in json.load(open(reg))["juegos"]]
+    for k in sorted(DOORS, key=lambda k: order.index(k) if k in order else 99): DOORS[k] = DOORS.pop(k)
+
 if __name__ == "__main__":
-    res = [ficha(d, i) for d, i in DOORS.items()]; sala(res); print(json.dumps(res, ensure_ascii=False))
+    from_registry(); res = [ficha(d, i) for d, i in DOORS.items()]; sala(res); print(json.dumps(res, ensure_ascii=False))
