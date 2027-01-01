@@ -13,6 +13,7 @@ En vivo / Live: **https://æl.net** (https://xn--l-3fa.net/)
 | 🏎️ | RÆCE | Carretera 83 de noche, Laredo → Boca Chica | `raece/` |
 | 🚤 | IZABAL | El Estor → Castillo de San Felipe → Río Dulce → El Golfete → Livingston | `izabal/` |
 | ⏳ | MOTAGUA | Sierra de las Minas (jade, Cretácico ~95 Ma) → salto en el tiempo → Motagua → Estanzuela (Pleistoceno tardío) | `motagua/` |
+| 🛸🛸 | DÚO | wætz (inglés y computación) y Asimov (braille de agentes, æscii capa 1) de Antigua a Livingston · firmas cada palabra con v| | `duo/` |
 | 📏 | Medí tu máquina | Duplicá nuestro Qwen y medilo en tu mano · duplicate our Qwen and measure it in your hand | `medi/` |
 | 📟 | Pasaporte | Un pager lleva todos tus juegos · one pager carries every game | `passport/`, `passport.js` |
 
@@ -55,6 +56,7 @@ node zacapa/tests/test.js && node zacapa/tests/voices.test.js
 node raece/tests/test.js
 node izabal/tests/test.js            # --tease=noadapt | nohold | nomanatee
 node motagua/tests/test.js           # --tease=noadapt | nohold | nocare
+node duo/tests/test.js               # --tease=nohold | noadapt | anyanswer | nolink
 node medi/tests/test.js              # --tease=noband | nowarm | lie
 ```
 
