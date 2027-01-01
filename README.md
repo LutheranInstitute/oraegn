@@ -83,3 +83,9 @@ La primera vez que entras a una puerta, **Asimov** juega 8 s con el piloto autom
 Enséñales temprano lo que aprendimos tarde. DÚO puede volar sobre fotos reales: Sentinel-2 L2A en color verdadero y relieve Copernicus DEM GLO-30, horneados por lugar con `duo/tools/sat_bake.py` (datos abiertos en AWS, sin cuenta). wætz explica en cada lugar la fecha del paso, las nubes, el píxel de 10 m y el relieve; el HUD muestra tu altura real. Las reglas no leen el satélite.
 
 Contains modified Copernicus Sentinel data 2026 · Copernicus DEM GLO-30 © DLR e.V. 2010-2014 and © Airbus Defence and Space GmbH 2014-2018 provided under COPERNICUS by the European Union and ESA.
+
+## 🔊 juice.js · 🏔️ relieve 3D
+
+`juice.js` (raíz, compartido): música y efectos escritos en código con Web Audio (sin muestras), capas calma/tensa que siguen el momento del juego, tono que sube mientras mantienes v|, vibración donde el teléfono la tiene, sacudida y chispas. Nunca lee ni cambia un resultado. `?mute` lo apaga.
+
+`duo/terreno3d.js`: en la vista satélite, los valles de Guatemala se levantan en 3D desde el DEM de Copernicus con el color de Sentinel-2 (ray-cast por columnas en canvas 2D, sin WebGL). `?v3d=0` vuelve a la foto plana.
