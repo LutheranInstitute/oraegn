@@ -1,0 +1,22 @@
+{
+  "seed": 2027,
+  "hash": "294775309ef986a598042e1d1ee52e74bb4fbb472bb071c97d99ef0b10c13961",
+  "snap": {
+    "frames": 3999,
+    "x": 50.5508,
+    "y": 2080,
+    "energy": 0.9361,
+    "students": 188,
+    "hits": 4,
+    "taught": [
+      "solola",
+      "tecpan",
+      "chimal",
+      "antigua",
+      "guate",
+      "sanarate",
+      "rancho",
+      "zacapa"
+    ]
+  }
+}
