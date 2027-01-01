@@ -9,6 +9,10 @@ A door is a folder that plays on its own and can be checked before anyone plays 
 - Authority: any step that changes what the player owns (land, moor, pit) needs **v| held 1.2 s** and emits a PÆGR æ2 receipt.
 - On arrive: one æ1 receipt, then `PASSPORT.stamp(id, {result, level, receipts, head})`.
 
+## Screen and controls (gaemr/0)
+- Draw on a square stage (1:1). On a 9:16 phone: square on top, pager strip, two-thumb pad below; centered elsewhere.
+- Input is only `{steer: −1..1, hold: bool}`. Load `/gaemr.js`; `GAEMR.pad()` for local thumbs, `GAEMR.listen()` for the æ TV chassis.
+
 ## Optional
 - Adaptive rule, stated in the file header and on screen: `level += (rate_last10 − 0.80) × 0.25`, clamp 0.5–2.0.
 - `voices.js` (0.2.0, `configure({written, persona})`): the model talks, the rules decide. Always a written fallback.
