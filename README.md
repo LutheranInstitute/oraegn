@@ -77,3 +77,9 @@ Fuente 🐙📜://LutheranInstitute/oraegn · Distribución 🤗>_://CommandProm
 ## 🎓 Guía · guia.js
 
 La primera vez que entras a una puerta, **Asimov** juega 8 s con el piloto automático probado del juego, pero nunca firma: v| es tuyo. Luego **wætz** te pide girar, mantener v| y lograr la meta del juego. Cada paso termina solo cuando las reglas lo ven. `?guia=1` la repite; `Saltar` la cierra. No cambia ningún resultado.
+
+## 🛰️ Satélite · DÚO
+
+Enséñales temprano lo que aprendimos tarde. DÚO puede volar sobre fotos reales: Sentinel-2 L2A en color verdadero y relieve Copernicus DEM GLO-30, horneados por lugar con `duo/tools/sat_bake.py` (datos abiertos en AWS, sin cuenta). wætz explica en cada lugar la fecha del paso, las nubes, el píxel de 10 m y el relieve; el HUD muestra tu altura real. Las reglas no leen el satélite.
+
+Contains modified Copernicus Sentinel data 2026 · Copernicus DEM GLO-30 © DLR e.V. 2010-2014 and © Airbus Defence and Space GmbH 2014-2018 provided under COPERNICUS by the European Union and ESA.
