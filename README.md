@@ -89,3 +89,7 @@ Contains modified Copernicus Sentinel data 2026 · Copernicus DEM GLO-30 © DLR 
 `juice.js` (raíz, compartido): música y efectos escritos en código con Web Audio (sin muestras), capas calma/tensa que siguen el momento del juego, tono que sube mientras mantienes v|, vibración donde el teléfono la tiene, sacudida y chispas. Nunca lee ni cambia un resultado. `?mute` lo apaga.
 
 `duo/terreno3d.js`: en la vista satélite, los valles de Guatemala se levantan en 3D desde el DEM de Copernicus con el color de Sentinel-2 (ray-cast por columnas en canvas 2D, sin WebGL). `?v3d=0` vuelve a la foto plana.
+
+## ⑂ Clonar · .zacapa.zip
+
+¿No te gusta? Clónalo y mejóralo. Cada puerta tiene el botón naranja ⑂ Clonar: descarga `<puerta>.zacapa.zip` sin cuenta (hecho en tu navegador con los archivos públicos de la puerta, su `game.json`, LICENSE MIT y EMPIEZA-AQUI.txt), o haz fork en GitHub, o duplica el Space de Hugging Face. Un .zacapa es un zip por dentro; la Z es la del Motagua.
