@@ -30,6 +30,14 @@ Cada juego / Every game:
 
 El estudiante corre **nuestro** modelo (`Qwen3-0.6B-q4f16_1-MLC`, pesos mlc-ai rev `8c14ce4`, base Qwen3-0.6B Apache-2.0, ~352 MB) en **su** teléfono con WebLLM 0.2.89. Instrucción fija, temperatura 0, 128 tokens, 1 calentamiento + 3 corridas, mediana. El pasaporte sella tok/s, banda, GPU y el SHA-256 de la salida. Sin WebGPU también se sella: *si un teléfono no alcanza, la prueba lo dice.* Bandas (regla de clase, no estándar): ≥15 fluida · ≥5 despacio · ≥1.5 lenta · <1.5 no alcanza.
 
+## 🎮 GÆMR · dos pulgares, pantalla 1:1 · two thumbs, 1:1 screen
+
+Un teléfono 9:16 = pantalla **1:1** arriba + pager en la franja + **pad** abajo (`gaemr.js`).
+- **Pulgar de giro**: desliza desde donde tocas, o 🛞 inclina el teléfono como un volante de F1.
+- **Pulgar v|**: mantén para frenar y firmar.
+- **✋** diestro · zurdo · ambi (cualquier pulgar: desliza = gira, quieto = v|). Se recuerda en tu teléfono.
+- En **æ TV** (canales GÆMR) la guía se vuelve el pad y maneja el juego con `postMessage`; el juego solo escucha orígenes permitidos y suelta v| si los mensajes paran 250 ms.
+
 ## .game · `oraegn.game/0`
 
 IZABAL es el primer juego con manifiesto: `izabal/game.json` (reglas, regla adaptativa, regla de cuidado, voces, chasis, pruebas y el SHA-256 de cada archivo). Genera con `node izabal/tools/manifest.js`. Modelos pequeños pueden ir dentro; los grandes se enlazan por hash. Ver `docs/DOOR.md`.
