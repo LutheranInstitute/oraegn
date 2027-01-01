@@ -57,6 +57,7 @@ node raece/tests/test.js
 node izabal/tests/test.js            # --tease=noadapt | nohold | nomanatee
 node motagua/tests/test.js           # --tease=noadapt | nohold | nocare
 node duo/tests/test.js               # --tease=nohold | noadapt | anyanswer | nolink
+node tests/guia.test.js              # 🎓 guía: Asimov nunca firma, los pasos exigen tu mano
 node medi/tests/test.js              # --tease=noband | nowarm | lie
 ```
 
@@ -71,3 +72,8 @@ node medi/tests/test.js              # --tease=noband | nowarm | lie
 
 MIT © 2027 Yæl Méndez · L:// Instituto Luterano Latinoamericano · #opensourceware
 Fuente 🐙📜://LutheranInstitute/oraegn · Distribución 🤗>_://CommandPrompt/oraegn
+
+
+## 🎓 Guía · guia.js
+
+La primera vez que entras a una puerta, **Asimov** juega 8 s con el piloto automático probado del juego, pero nunca firma: v| es tuyo. Luego **wætz** te pide girar, mantener v| y lograr la meta del juego. Cada paso termina solo cuando las reglas lo ven. `?guia=1` la repite; `Saltar` la cierra. No cambia ningún resultado.
