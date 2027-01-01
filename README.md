@@ -1,0 +1,51 @@
+# ORÆGN · æl.net · American Engineering Language Network
+
+**ES** · Una plataforma de juegos abiertos. Cuatro juegos, una puerta, un pasaporte. Reglas legibles, pruebas incluidas, recibos en tu teléfono. *#opensourceware · Muchos agentes. Un principal.*
+
+**EN** · An open games platform. Four games, one door, one passport. Readable rules, tests included, receipts on your phone.
+
+En vivo / Live: **https://æl.net** (https://xn--l-3fa.net/)
+
+| | Juego / Game | Ruta / Route | Carpeta |
+|---|---|---|---|
+| 🛩️ | ORÆGN | El vuelo por la red æ · the flight through the æ network | `index.html` |
+| 🛸 | Zacapa | Atitlán → Zacapa, clases bajo la ceiba | `zacapa/` |
+| 🏎️ | RÆCE | Carretera 83 de noche, Laredo → Boca Chica | `raece/` |
+| 🚤 | IZABAL | El Estor → Castillo de San Felipe → Río Dulce → El Golfete → Livingston | `izabal/` |
+| 📟 | Pasaporte | Un pager lleva todos tus juegos · one pager carries every game | `passport/`, `passport.js` |
+
+## El contrato de la puerta · The door contract
+
+Cada juego / Every game:
+
+1. **Reglas sin reloj ni dibujo** (`game.js`): semilla fija, misma entrada → mismo resultado. *Rules with no clock and no drawing.*
+2. **Regla adaptativa a la vista** (RÆCE, IZABAL): `nivel += (tasa_limpia_últimos_10 − 0.80) × 0.25`, entre 0.5 y 2.0. Inspirada en la investigación de Michael Merzenich sobre práctica adaptativa; es nuestra versión abierta, no el método de Scientific Learning ni de Posit Science. *Sourceware.*
+3. **Autoridad humana**: mantener **v|** 1.2 s firma un recibo æ2 con [PÆGR](https://github.com/LutheranInstitute/paegr). *Evidence ≠ Authority.*
+4. **Pasaporte**: al terminar, el juego sella `passport.js` (cadena SHA-256, solo en tu navegador).
+5. **Voces opcionales** (Zacapa, IZABAL): un modelo pequeño corre en el navegador (WebLLM, `Qwen3-0.6B-q4f16_1-MLC`) y escribe lo que dicen los estudiantes o pasajeros. **El modelo habla, las reglas deciden.** Sin WebGPU, o si el modelo tarda o divaga, se usan líneas escritas.
+6. **Pruebas con interruptores de burla** (`--tease=`): rompen una regla a propósito para demostrar que la prueba lo nota.
+
+## .game · `oraegn.game/0`
+
+IZABAL es el primer juego con manifiesto: `izabal/game.json` (reglas, regla adaptativa, regla de cuidado, voces, chasis, pruebas y el SHA-256 de cada archivo). Genera con `node izabal/tools/manifest.js`. Modelos pequeños pueden ir dentro; los grandes se enlazan por hash. Ver `docs/DOOR.md`.
+
+## Pruebas · Tests
+
+```
+node passport/test.js
+node zacapa/tests/test.js && node zacapa/tests/voices.test.js
+node raece/tests/test.js
+node izabal/tests/test.js            # --tease=noadapt | nohold | nomanatee
+```
+
+**Probado**: reglas deterministas, adaptación en ambos sentidos, v| requerido, regla de manatíes, cadena del pasaporte (cambios, borrados y niveles inflados se detectan), manifiesto coincide con sus archivos.
+**No probado**: el dibujo, el sonido, el modelo real en un teléfono, que 80% sea óptimo para aprender. Los recibos son integridad SHA-256, **no firmas**.
+
+## Créditos · Credits
+
+- El vuelo (🛩️) deriva de [LOWLIGHT](https://github.com/kevintngo/lowlight) · MIT © 2026 Kevin Ngo (aviso en `index.html`). Río: USGS NHD · relieve: AWS Terrain Tiles.
+- Avión original dibujado por nosotros (no es CAD ni marca de Honda).
+- Lugares reales; distancias y mapas son arte, no cartografía.
+
+MIT © 2027 Yæl Méndez · L:// Instituto Luterano Latinoamericano · #opensourceware
+Fuente 🐙📜://LutheranInstitute/oraegn · Distribución 🤗>_://CommandPrompt/oraegn
