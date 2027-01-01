@@ -12,6 +12,7 @@ En vivo / Live: **https://æl.net** (https://xn--l-3fa.net/)
 | 🛸 | Zacapa | Atitlán → Zacapa, clases bajo la ceiba | `zacapa/` |
 | 🏎️ | RÆCE | Carretera 83 de noche, Laredo → Boca Chica | `raece/` |
 | 🚤 | IZABAL | El Estor → Castillo de San Felipe → Río Dulce → El Golfete → Livingston | `izabal/` |
+| ⏳ | MOTAGUA | Sierra de las Minas (jade, Cretácico ~95 Ma) → salto en el tiempo → Motagua → Estanzuela (Pleistoceno tardío) | `motagua/` |
 | 📏 | Medí tu máquina | Duplicá nuestro Qwen y medilo en tu mano · duplicate our Qwen and measure it in your hand | `medi/` |
 | 📟 | Pasaporte | Un pager lleva todos tus juegos · one pager carries every game | `passport/`, `passport.js` |
 
@@ -30,7 +31,11 @@ Cada juego / Every game:
 
 El estudiante corre **nuestro** modelo (`Qwen3-0.6B-q4f16_1-MLC`, pesos mlc-ai rev `8c14ce4`, base Qwen3-0.6B Apache-2.0, ~352 MB) en **su** teléfono con WebLLM 0.2.89. Instrucción fija, temperatura 0, 128 tokens, 1 calentamiento + 3 corridas, mediana. El pasaporte sella tok/s, banda, GPU y el SHA-256 de la salida. Sin WebGPU también se sella: *si un teléfono no alcanza, la prueba lo dice.* Bandas (regla de clase, no estándar): ≥15 fluida · ≥5 despacio · ≥1.5 lenta · <1.5 no alcanza.
 
-## 🎮 GÆMR · dos pulgares, pantalla 1:1 · two thumbs, 1:1 screen
+## ⏳ MOTAGUA · ciencia y fuentes
+- Jadeíta de Guatemala: cristalizó de fluidos de subducción en serpentinita a lo largo de la falla del Motagua; al norte de la falla, edades de circón ~98–80 Ma; al sur ~154–158 Ma (Flores et al. 2013, *EPSL*; Harlow et al. 2011, *Geologica Acta*).
+- Estanzuela, Zacapa: la localidad de mamíferos del Pleistoceno tardío más rica de Guatemala (*Eremotherium laurillardi*, *Cuvieronius hyodon*, *Glyptotherium*, *Equus*, *Mammuthus columbi*), en el museo Roberto Woolfolk Saravia, abierto el 27 de junio de 1974 (Lucas et al. 2021, *Rev. Geol. Am. Central*; INGUAT).
+- Los fósiles de vertebrados de Guatemala son casi todos mamíferos; los dinosaurios del juego son "de la época", no hallazgos locales. Dinosaurios y perezosos gigantes no se conocieron: ~95 millones de años los separan.
+ · dos pulgares, pantalla 1:1 · two thumbs, 1:1 screen
 
 Un teléfono 9:16 = pantalla **1:1** arriba + pager en la franja + **pad** abajo (`gaemr.js`).
 - **Pulgar de giro**: desliza desde donde tocas, o 🛞 inclina el teléfono como un volante de F1.
@@ -49,6 +54,7 @@ node passport/test.js
 node zacapa/tests/test.js && node zacapa/tests/voices.test.js
 node raece/tests/test.js
 node izabal/tests/test.js            # --tease=noadapt | nohold | nomanatee
+node motagua/tests/test.js           # --tease=noadapt | nohold | nocare
 node medi/tests/test.js              # --tease=noband | nowarm | lie
 ```
 
