@@ -93,3 +93,7 @@ Contains modified Copernicus Sentinel data 2026 · Copernicus DEM GLO-30 © DLR 
 ## ⑂ Clonar · .zacapa.zip
 
 ¿No te gusta? Clónalo y mejóralo. Cada puerta tiene el botón naranja ⑂ Clonar: descarga `<puerta>.zacapa.zip` sin cuenta (hecho en tu navegador con los archivos públicos de la puerta, su `game.json`, LICENSE MIT y EMPIEZA-AQUI.txt), o haz fork en GitHub, o duplica el Space de Hugging Face. Un .zacapa es un zip por dentro; la Z es la del Motagua.
+
+## 📇 Fichas · æ://gaemr
+
+Cada juego tiene su ficha en `<puerta>/ficha/` (mismo formato que las películas de æ://motion_pictures): cartel, ▶ Jugar, ⑂ Clonar, accesibilidad, reglas, pilotos (wætz y Asimov, ninguno decide), datos y fuentes, pruebas y 📟 recibo con el sha-256 de cada archivo. La sala está en `gaemr/`. Se generan con `tools/ficha/build.py` desde game.json.
