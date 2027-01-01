@@ -97,3 +97,7 @@ Contains modified Copernicus Sentinel data 2026 · Copernicus DEM GLO-30 © DLR 
 ## 📇 Fichas · æ://gaemr
 
 Cada juego tiene su ficha en `<puerta>/ficha/` (mismo formato que las películas de æ://motion_pictures): cartel, ▶ Jugar, ⑂ Clonar, accesibilidad, reglas, pilotos (wætz y Asimov, ninguno decide), datos y fuentes, pruebas y 📟 recibo con el sha-256 de cada archivo. La sala está en `gaemr/`. Se generan con `tools/ficha/build.py` desde game.json.
+
+## 📋 juegos.json · una carpeta + una línea
+
+La lista de juegos de ORÆGN vive en `juegos.json`. La leen el pasaporte (passport.js 0.3.0), la guía (guia.js 0.2.0), la portada, la sala de fichas (`tools/ficha/build.py`) y æ TV (`tools/tv_sync.py`). Cómo sumar una puerta: `docs/PUERTA-NUEVA.md`.
