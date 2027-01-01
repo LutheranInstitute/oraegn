@@ -1,0 +1,26 @@
+// 📏 Medí tu máquina · node medi/tests/test.js [--tease=noband|nowarm|lie]
+const B=require("../bench.js"),P=require("../../passport.js");let pass=0,fail=0;
+const tease=(process.argv.find(a=>a.startsWith("--tease="))||"").split("=")[1];
+const ok=(n,c,i="")=>{c?(pass++,console.log("  PASA ",n)):(fail++,console.log("  FALLA",n,i))};
+(async()=>{console.log("ORÆGN 📏 Medí tu máquina · tests"+(tease?" · burla: "+tease:""));
+ok("mismo modelo que las voces y el LAB",B.MODEL===require("../../izabal/voices.js").MODEL);
+ok("mediana impar y par",B.median([3,1,2])===2&&B.median([1,2,3,4])===2.5&&B.median([null,NaN])===null);
+const bandOf=tease==="noband"?()=>B.BANDS[0]:B.band;
+ok("bandas: 20→fluida, 6→despacio, 2→lenta, 0.4→no alcanza",["fluida","despacio","lenta","no-alcanza"].join()===[20,6,2,0.4].map(x=>bandOf(x).id).join());
+ok("sin número → sin WebGPU",B.band(null).id==="sin-webgpu");
+const a=B.one({usage:{completion_tokens:128,extra:{decode_tokens_per_s:12.4,prefill_tokens_per_s:80,time_to_first_token_s:0.6}}},11);
+ok("usa la medida de WebLLM cuando existe",a.decode===12.4&&a.from==="webllm");
+const b=B.one({usage:{completion_tokens:100}},20);ok("si no, tokens ÷ reloj",b.decode===5&&b.from==="wall");
+let runs=[a,B.one({usage:{completion_tokens:128,extra:{decode_tokens_per_s:13.0}}},1),B.one({usage:{completion_tokens:128,extra:{decode_tokens_per_s:12.0}}},1)];
+if(tease==="nowarm")runs=[B.one({usage:{completion_tokens:128,extra:{decode_tokens_per_s:2.0}}},1),...runs];
+const rec=B.record(runs,{webgpu:true,load_s:41.237,device:{gpu:"apple"},out:"ab12cd34ef56"});
+ok("el calentamiento no cuenta: 3 corridas, mediana 12.4",rec.runs===3&&rec.decode_tps===12.4,JSON.stringify(rec));
+ok("registro honesto: banda despacio, fuente webllm",rec.band==="despacio"&&rec.source==="webllm");
+const no=B.record([],{webgpu:false});ok("sin WebGPU también se registra (la prueba lo dice)",no.webgpu===false&&no.band==="sin-webgpu"&&no.runs===0);
+const st=await P.stamp("medi",{result:tease==="lie"?Object.assign({},rec,{decode_tps:99}):rec,t:"2027-01-01T15:40:00Z"});
+ok("el pasaporte sella «medi»",st.game==="medi"&&st.result.decode_tps===12.4);
+const d=P.read();d.stamps[0].result.decode_tps=40;const v=await P.verify(d);ok("inflar tus tok/s después → la cadena se rompe",!v.ok&&v.broken===1);
+console.log(`\n${pass} pasan · ${fail} fallan`);
+console.log("Probado: mediana, bandas, calentamiento excluido, registro sin WebGPU, sello y detección de tok/s inflados.");
+console.log("No probado aquí: el modelo real en un teléfono (este entorno no tiene GPU). Las bandas son regla de clase, no estándar.");
+process.exit(fail?1:0)})();

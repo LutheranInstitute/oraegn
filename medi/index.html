@@ -1,0 +1,113 @@
+<!doctype html>
+<!-- ORÆGN 📏 Medí tu máquina · MIT © 2027 Yæl Méndez · L:// Instituto Luterano Latinoamericano · #opensourceware -->
+<html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>📏 Medí tu máquina · ORÆGN</title>
+<meta name="description" content="Duplicá nuestro Qwen y medilo en tu mano: el modelo corre en tu teléfono y tu pasaporte sella cuántos tokens por segundo da.">
+<link rel="canonical" href="https://xn--l-3fa.net/medi/">
+<style>
+:root{--ink:#0E0E0C;--gold:#E8B53A;--cream:#F2E8CF;--lcd:#9bbf5a;--lcdd:#1d2a10;--red:#ff5a4a}
+*{box-sizing:border-box}html,body{margin:0;background:var(--ink);color:var(--cream);font-family:Georgia,serif}
+main{max-width:460px;margin:auto;padding:calc(18px + env(safe-area-inset-top)) 16px 40px}
+h1{font-weight:600;font-size:30px;margin:6px 0 2px}h1 b{font-weight:400}
+.sub{font:12px ui-monospace,Menlo,monospace;opacity:.7;margin-bottom:14px}
+.lead{font-size:17px;line-height:1.45;margin:10px 0 14px}
+.card{border:1px solid #F2E8CF33;border-radius:14px;padding:12px 14px;font:12px/1.7 ui-monospace,Menlo,monospace;margin:10px 0}
+.card a{color:var(--gold)}
+.pager{background:var(--lcd);color:var(--lcdd);border-radius:14px;padding:14px;font:13px/1.45 ui-monospace,Menlo,monospace;box-shadow:0 0 22px #9bbf5a44;border:2px solid #c9e08f;margin:14px 0;display:none}
+.pager .top{display:flex;justify-content:space-between;border-bottom:1px dashed #1d2a1066;padding-bottom:6px;margin-bottom:8px;font-size:11px}
+.big{font:700 46px/1 ui-monospace,Menlo,monospace;margin:6px 0}.big small{font-size:14px;font-weight:400}
+.bar{height:8px;border:1.5px solid var(--gold);border-radius:99px;overflow:hidden;margin:10px 0;display:none}.bar i{display:block;height:100%;width:0;background:var(--gold);transition:width .3s}
+.status{font:12px/1.6 ui-monospace,Menlo,monospace;min-height:1.6em;opacity:.85}
+.runs{font:12px/1.7 ui-monospace,Menlo,monospace;padding-left:18px;margin:6px 0}
+.row{display:flex;gap:10px;flex-wrap:wrap;margin:12px 0}
+button,.btn{font:600 15px Georgia,serif;padding:12px 18px;border-radius:999px;border:1.5px solid var(--gold);background:transparent;color:var(--gold);text-decoration:none;cursor:pointer}
+button.fill{background:var(--gold);color:var(--ink)}button:disabled{opacity:.4}
+p.note{font-size:13px;opacity:.75;line-height:1.5}.lang{float:right;font:12px ui-monospace,Menlo,monospace;color:var(--gold)}
+</style></head><body><main>
+<a class="lang" id="lang" href="?lang=en">EN</a>
+<h1>📏 <b id="t">Medí tu máquina</b></h1>
+<div class="sub">ORÆGN · æ:///medi · #opensourceware</div>
+<p class="lead" id="lead"></p>
+<div class="card" id="src"></div>
+<div class="row"><button class="fill" id="go"></button></div>
+<div class="bar" id="bar"><i></i></div>
+<div class="status" id="status"></div>
+<ol class="runs" id="runs"></ol>
+<div class="pager" id="pager"><div class="top"><span>📟 HUMAN://ROOT</span><span>📏 medi</span></div><div id="res"></div></div>
+<div class="row" id="after" hidden><a class="btn" href="../passport/">📟 Pasaporte</a><button id="save"></button></div>
+<div class="row"><a class="btn" id="fork" href="https://github.com/LutheranInstitute/oraegn/fork"></a><a class="btn" href="https://xn--l-3fa.net/">🛩️ ORÆGN</a></div>
+<p class="note" id="note"></p>
+</main>
+<script src="../passport.js"></script>
+<script src="bench.js"></script>
+<script type="module">
+"use strict";
+const q = new URLSearchParams(location.search), EN = q.get("lang") === "en" || (!q.get("lang") && /^en/.test(navigator.language || ""));
+const S = BENCH.SOURCE;
+const T = EN ? {
+  t: "Measure your machine", lang: "ES", langHref: "?lang=es",
+  lead: "Duplicate our Qwen and measure it in your hand. The same small model our games use runs on your phone, with no server, and your passport stamps how many tokens per second it gives.",
+  src: `Model <b>${BENCH.MODEL}</b><br>Weights <a href="${S.weights}">mlc-ai on Hugging Face</a> · rev ${S.weights_rev.slice(0, 7)}<br>Base <a href="${S.base}">Qwen/Qwen3-0.6B</a> · ${S.license}<br>About ${S.approx_mb} MB the first time · use Wi-Fi`,
+  go: "Measure", again: "Measure again", fork: "Fork the code", save: "Save receipt",
+  gpu: "Looking for WebGPU…", nogpu: "This browser has no WebGPU. That is a real result too: it is stamped.", load: (p) => `Downloading and loading the model · ${Math.round(p * 100)}%`,
+  warm: "Warming up (this run does not count)…", run: (i, n) => `Run ${i} of ${n}…`, fail: (e) => `It did not finish: ${e}. The test says so; nothing is stamped.`,
+  done: "Done. Stamped in your passport.", rl: (i, r) => `run ${i} · ${r.decode != null ? r.decode.toFixed(1) : "?"} tok/s · ${r.tokens ?? "?"} tokens`,
+  res: (r, b) => r.webgpu ? `<div class="big">${r.decode_tps}<small> tok/s</small></div><b>${b.en}</b><br>prefill ${r.prefill_tps ?? "?"} tok/s · first token ${r.ttft_s ?? "?"} s<br>model loaded in ${r.load_s} s · ${r.runs} runs, median<br>GPU ${r.device && r.device.gpu || "?"}` : `<div class="big">—</div><b>${b.en}</b><br>Try another browser or update your phone.`,
+  note: "Measured on your device, right now, with a fixed prompt (temperature 0, 128 tokens, 1 warm-up + 3 runs, median). The bands are our classroom rule, not a standard. The stamp is SHA-256 integrity on this phone, not a signature. Nothing leaves your phone after the download.",
+} : {
+  t: "Medí tu máquina", lang: "EN", langHref: "?lang=en",
+  lead: "Duplicá nuestro Qwen y medilo en tu mano. El mismo modelo pequeño que usan nuestros juegos corre en tu teléfono, sin servidor, y tu pasaporte sella cuántos tokens por segundo da.",
+  src: `Modelo <b>${BENCH.MODEL}</b><br>Pesos <a href="${S.weights}">mlc-ai en Hugging Face</a> · rev ${S.weights_rev.slice(0, 7)}<br>Base <a href="${S.base}">Qwen/Qwen3-0.6B</a> · ${S.license}<br>Unos ${S.approx_mb} MB la primera vez · usá Wi-Fi`,
+  go: "Medir", again: "Medir otra vez", fork: "Forkeá el código", save: "Guardar recibo",
+  gpu: "Buscando WebGPU…", nogpu: "Este navegador no tiene WebGPU. También es un resultado real: queda sellado.", load: (p) => `Descargando y cargando el modelo · ${Math.round(p * 100)}%`,
+  warm: "Calentando (esta corrida no cuenta)…", run: (i, n) => `Corrida ${i} de ${n}…`, fail: (e) => `No terminó: ${e}. La prueba lo dice; no se sella nada.`,
+  done: "Listo. Sellado en tu pasaporte.", rl: (i, r) => `corrida ${i} · ${r.decode != null ? r.decode.toFixed(1) : "?"} tok/s · ${r.tokens ?? "?"} tokens`,
+  res: (r, b) => r.webgpu ? `<div class="big">${r.decode_tps}<small> tok/s</small></div><b>${b.es}</b><br>prefill ${r.prefill_tps ?? "?"} tok/s · primer token ${r.ttft_s ?? "?"} s<br>modelo cargado en ${r.load_s} s · ${r.runs} corridas, mediana<br>GPU ${r.device && r.device.gpu || "?"}` : `<div class="big">—</div><b>${b.es}</b><br>Probá otro navegador o actualizá tu teléfono.`,
+  note: "Medido en tu dispositivo, ahora, con una instrucción fija (temperatura 0, 128 tokens, 1 calentamiento + 3 corridas, mediana). Las bandas son regla de clase, no un estándar. El sello es integridad SHA-256 en este teléfono, no una firma. Después de la descarga, nada sale de tu teléfono.",
+};
+const $ = (id) => document.getElementById(id);
+document.documentElement.lang = EN ? "en" : "es";
+$("t").textContent = T.t; $("lead").textContent = T.lead; $("src").innerHTML = T.src; $("go").textContent = T.go;
+$("fork").textContent = T.fork; $("save").textContent = T.save; $("note").textContent = T.note; $("lang").textContent = T.lang; $("lang").href = T.langHref;
+const say = (s) => { $("status").textContent = s; };
+const bar = (p) => { $("bar").style.display = "block"; $("bar").firstElementChild.style.width = Math.round(p * 100) + "%"; };
+async function sha(s) { const b = await crypto.subtle.digest("SHA-256", new TextEncoder().encode(s)); return [...new Uint8Array(b)].map((x) => x.toString(16).padStart(2, "0")).join(""); }
+const platform = () => { const u = navigator.userAgent; return /iPhone|iPad/.test(u) ? "iOS" : /Android/.test(u) ? "Android" : /Mac/.test(u) ? "macOS" : /Windows/.test(u) ? "Windows" : /Linux/.test(u) ? "Linux" : "?"; };
+let engine = null, last = null;
+async function finish(rec) {
+  const st = await PASSPORT.stamp("medi", { result: rec });
+  last = { receipt: "ORÆGN 📏 medi", record: rec, stamp: st, passport_head: PASSPORT.head() };
+  $("pager").style.display = "block"; $("res").innerHTML = T.res(rec, rec.webgpu ? BENCH.band(rec.decode_tps) : BENCH.NOGPU) + `<br>#${st.hash.slice(0, 12)}`;
+  $("after").hidden = false; window.__medi = last;
+}
+async function measure() {
+  $("go").disabled = true; $("runs").innerHTML = ""; $("pager").style.display = "none";
+  try {
+    say(T.gpu);
+    const adapter = navigator.gpu ? await navigator.gpu.requestAdapter() : null;
+    const info = adapter ? (adapter.info || (adapter.requestAdapterInfo ? await adapter.requestAdapterInfo() : {})) : {};
+    const device = { platform: platform(), gpu: [info.vendor, info.architecture].filter(Boolean).join(" ") || null };
+    if (!adapter) { say(T.nogpu); await finish(BENCH.record([], { webgpu: false, device })); return; }
+    if (!engine) {
+      const t0 = performance.now(), mod = await import(S.runtime);
+      engine = await mod.CreateMLCEngine(BENCH.MODEL, { initProgressCallback: (r) => { const p = r && r.progress != null ? r.progress : 0; bar(p); say(T.load(p)); } });
+      engine.__load_s = (performance.now() - t0) / 1000;
+    }
+    const msg = [{ role: "user", content: EN ? BENCH.PROMPT.en : BENCH.PROMPT.es }], R = BENCH.RUN, runs = [];
+    const ask = async () => { const t = performance.now(); const rep = await engine.chat.completions.create({ messages: msg, temperature: R.temperature, seed: R.seed, max_tokens: R.max_tokens });
+      return { rep, r: BENCH.one(rep, (performance.now() - t) / 1000) }; };
+    for (let i = 0; i < R.warmup; i++) { say(T.warm); await ask(); }
+    let text = "";
+    for (let i = 1; i <= R.runs; i++) { say(T.run(i, R.runs)); const { rep, r } = await ask(); runs.push(r);
+      text = rep.choices && rep.choices[0] && rep.choices[0].message ? rep.choices[0].message.content : "";
+      $("runs").insertAdjacentHTML("beforeend", `<li>${T.rl(i, r)}</li>`); }
+    const out = (await sha(text)).slice(0, 12);
+    await finish(BENCH.record(runs, { webgpu: true, load_s: engine.__load_s, device, out }));
+    say(T.done);
+  } catch (e) { say(T.fail(String(e && e.message || e).slice(0, 120))); }
+  $("go").disabled = false; $("go").textContent = T.again;
+}
+$("go").onclick = measure;
+$("save").onclick = () => { if (!last) return; const b = new Blob([JSON.stringify(last, null, 2)], { type: "application/json" }), a = document.createElement("a");
+  a.href = URL.createObjectURL(b); a.download = "oraegn-medi-recibo.json"; a.click(); };
+</script></body></html>

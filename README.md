@@ -12,6 +12,7 @@ En vivo / Live: **https://æl.net** (https://xn--l-3fa.net/)
 | 🛸 | Zacapa | Atitlán → Zacapa, clases bajo la ceiba | `zacapa/` |
 | 🏎️ | RÆCE | Carretera 83 de noche, Laredo → Boca Chica | `raece/` |
 | 🚤 | IZABAL | El Estor → Castillo de San Felipe → Río Dulce → El Golfete → Livingston | `izabal/` |
+| 📏 | Medí tu máquina | Duplicá nuestro Qwen y medilo en tu mano · duplicate our Qwen and measure it in your hand | `medi/` |
 | 📟 | Pasaporte | Un pager lleva todos tus juegos · one pager carries every game | `passport/`, `passport.js` |
 
 ## El contrato de la puerta · The door contract
@@ -25,6 +26,10 @@ Cada juego / Every game:
 5. **Voces opcionales** (Zacapa, IZABAL): un modelo pequeño corre en el navegador (WebLLM, `Qwen3-0.6B-q4f16_1-MLC`) y escribe lo que dicen los estudiantes o pasajeros. **El modelo habla, las reglas deciden.** Sin WebGPU, o si el modelo tarda o divaga, se usan líneas escritas.
 6. **Pruebas con interruptores de burla** (`--tease=`): rompen una regla a propósito para demostrar que la prueba lo nota.
 
+## 📏 Medí tu máquina · `medi/`
+
+El estudiante corre **nuestro** modelo (`Qwen3-0.6B-q4f16_1-MLC`, pesos mlc-ai rev `8c14ce4`, base Qwen3-0.6B Apache-2.0, ~352 MB) en **su** teléfono con WebLLM 0.2.89. Instrucción fija, temperatura 0, 128 tokens, 1 calentamiento + 3 corridas, mediana. El pasaporte sella tok/s, banda, GPU y el SHA-256 de la salida. Sin WebGPU también se sella: *si un teléfono no alcanza, la prueba lo dice.* Bandas (regla de clase, no estándar): ≥15 fluida · ≥5 despacio · ≥1.5 lenta · <1.5 no alcanza.
+
 ## .game · `oraegn.game/0`
 
 IZABAL es el primer juego con manifiesto: `izabal/game.json` (reglas, regla adaptativa, regla de cuidado, voces, chasis, pruebas y el SHA-256 de cada archivo). Genera con `node izabal/tools/manifest.js`. Modelos pequeños pueden ir dentro; los grandes se enlazan por hash. Ver `docs/DOOR.md`.
@@ -36,6 +41,7 @@ node passport/test.js
 node zacapa/tests/test.js && node zacapa/tests/voices.test.js
 node raece/tests/test.js
 node izabal/tests/test.js            # --tease=noadapt | nohold | nomanatee
+node medi/tests/test.js              # --tease=noband | nowarm | lie
 ```
 
 **Probado**: reglas deterministas, adaptación en ambos sentidos, v| requerido, regla de manatíes, cadena del pasaporte (cambios, borrados y niveles inflados se detectan), manifiesto coincide con sus archivos.
