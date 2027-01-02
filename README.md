@@ -101,3 +101,7 @@ Cada juego tiene su ficha en `<puerta>/ficha/` (mismo formato que las películas
 ## 📋 juegos.json · una carpeta + una línea
 
 La lista de juegos de ORÆGN vive en `juegos.json`. La leen el pasaporte (passport.js 0.3.0), la guía (guia.js 0.2.0), la portada, la sala de fichas (`tools/ficha/build.py`) y æ TV (`tools/tv_sync.py`). Cómo sumar una puerta: `docs/PUERTA-NUEVA.md`.
+
+## 🧩 MI PUEBLO · el kit
+
+`kit/` es un juego corto hecho para clonarlo: vuelas Zacapa en 3D desde satélite y visitas cinco lugares con v|. Cambia el bloque «CAMBIA AQUÍ» de `kit/game.js`, hornea tu pueblo con `python3 kit/tools/hornear.py LATITUD LONGITUD` y corre `node kit/tests/test.js`. Guía: `kit/LEEME.md`.
