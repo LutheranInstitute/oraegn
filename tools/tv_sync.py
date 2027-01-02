@@ -7,4 +7,4 @@ j, c = json.load(open(sys.argv[1])), json.load(open(sys.argv[2])); ch = c["canal
 new = [{"grupo": "GÆMR", "emoji": g.get("emoji", "🎮"), "nombre": g.get("name", g["id"]), "que": g.get("es", ""), "embed": g["url"], "pagina": g["url"]}
        for g in j["juegos"] if g.get("tv") and g.get("url") and g["url"] not in have]
 print(f"{len(ch)} canales · {len(new)} nuevos: " + ", ".join(n["nombre"] for n in new))
-if "--write" in sys.argv and new: ch.extend(new); open(sys.argv[2], "w").write(json.dumps(c, indent=1, ensure_ascii=False) + "\n")
+if "--write" in sys.argv and new: ch.extend(new); open(sys.argv[2], "w").write(json.dumps(c, indent=2, ensure_ascii=False) + "\n")
