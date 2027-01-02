@@ -60,7 +60,7 @@ DOORS = {
    "rules": ["Cambia un solo bloque de <b>game.js</b> («CAMBIA AQUÍ»): el pueblo y sus paradas con su latitud y longitud reales (cuidado: true para ir despacio).",
              "Visita: entra al anillo, frena y mantén <b>v| 1.2 s</b> → recibo æ2. Pasar sin firmar la pierde.",
              "Cuidado: cerca de una parada con cuidado, más de <b>40%</b> de velocidad es falta. Regla adaptativa abierta 0.80 × 0.25.",
-             "Hornea tu pueblo: <b>python3 tools/hornear.py LATITUD LONGITUD 0.02 --osm</b> (Sentinel-2 + Copernicus DEM + calles de OpenStreetMap, sin cuenta)."],
+             "<b>🌎 Genera tu pueblo</b> en el teléfono: escribe tu pueblo y bajan satélite, relieve, calles y lugares reales como paradas. Zacapa es el orægn.", "Hornea tu pueblo: <b>python3 tools/hornear.py LATITUD LONGITUD 0.02 --osm</b> (Sentinel-2 + Copernicus DEM + calles de OpenStreetMap, sin cuenta)."],
    "pilots": ["<b>wætz</b> te da los pasos y te avisa en cada parada.", "<b>Asimov</b> vuela la demo de la guía con el piloto de pruebas; su demo nunca cuenta como récord.", "<b>👻 Fantasma</b>: tu mejor vuelo, guardado solo en tu teléfono, vuela contigo. Solo se dibuja."],
    "data": ["Cabecera de Zacapa: Sentinel-2 L2A 2026-11-29 (nubes 2.24%), Copernicus DEM GLO-30 y 911 calles de OpenStreetMap (© colaboradores de OpenStreetMap, ODbL). Lugares: OpenStreetMap; la sede, el pin de Apple Maps que compartió Yæl.", "Contains modified Copernicus Sentinel data 2026 · Copernicus DEM GLO-30 © DLR e.V. 2010-2014 and © Airbus Defence and Space GmbH 2014-2018 provided under COPERNICUS by the European Union and ESA."]},
  "duo": {"emoji": "🛸🛸", "name": "DÚO", "motif": "duo", "seconds": "≈ 90 s",
